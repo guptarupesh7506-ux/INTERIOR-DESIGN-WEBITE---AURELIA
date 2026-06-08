@@ -1,0 +1,232 @@
+.contactSection {
+  background-color: var(--color-warm-white);
+  padding: 8rem 0;
+  border-top: 1px solid rgba(0,0,0,0.05);
+}
+
+.contactGrid {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 6rem;
+}
+
+.contactInfo {
+  padding-right: 2rem;
+}
+
+.eyebrow {
+  font-family: var(--font-body);
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  font-size: 0.85rem;
+  color: var(--color-stone-gray);
+  margin-bottom: 1rem;
+}
+
+.title {
+  font-size: clamp(2.5rem, 3vw, 3.5rem);
+  margin-bottom: 2rem;
+  line-height: 1.1;
+  color: var(--color-deep-charcoal);
+}
+
+.description {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  color: var(--color-stone-gray);
+  margin-bottom: 3rem;
+}
+
+.details {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.detailItem {
+  border-left: 2px solid var(--color-subtle-gold);
+  padding-left: 1.5rem;
+}
+
+.detailLabel {
+  font-family: var(--font-editorial);
+  font-size: 1.2rem;
+  color: var(--color-deep-charcoal);
+  margin-bottom: 0.5rem;
+  display: block;
+}
+
+.detailItem p {
+  color: var(--color-stone-gray);
+  line-height: 1.6;
+  font-size: 0.95rem;
+}
+
+/* Form Styles */
+.formContainer {
+  background-color: #fff;
+  padding: 4rem;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.04);
+}
+
+.leadForm {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.formRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+.formGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.formGroup label {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-deep-charcoal);
+  font-weight: 500;
+}
+
+.formGroup input,
+.formGroup select,
+.formGroup textarea {
+  width: 100%;
+  padding: 1rem;
+  background-color: var(--color-soft-beige);
+  border: 1px solid transparent;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  color: var(--color-deep-charcoal);
+  transition: all 0.3s ease;
+}
+
+.formGroup input:focus,
+.formGroup select:focus,
+.formGroup textarea:focus {
+  outline: none;
+  border-color: var(--color-subtle-gold);
+  background-color: #fff;
+}
+
+.formGroup input::placeholder,
+.formGroup textarea::placeholder {
+  color: #a0a0a0;
+}
+
+.formGroup textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+.selectWrapper {
+  position: relative;
+}
+
+.selectWrapper::after {
+  content: '▼';
+  font-size: 0.7rem;
+  position: absolute;
+  right: 1.2rem;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  color: var(--color-stone-gray);
+}
+
+.formGroup select {
+  appearance: none;
+  cursor: pointer;
+}
+
+/* Error States */
+.inputError {
+  border-color: #e74c3c !important;
+  background-color: #fdf3f2 !important;
+}
+
+.errorText {
+  color: #e74c3c;
+  font-size: 0.8rem;
+  margin-top: 0.2rem;
+}
+
+.submitBtn {
+  margin-top: 1rem;
+  width: 100%;
+  padding: 1.2rem;
+  font-size: 1.1rem;
+  justify-content: center;
+}
+
+.submitBtn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+/* Success Message */
+.successMessage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  height: 100%;
+  min-height: 400px;
+}
+
+.successIcon {
+  width: 80px;
+  height: 80px;
+  background-color: var(--color-soft-beige);
+  color: var(--color-subtle-gold);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.5rem;
+  margin-bottom: 2rem;
+}
+
+.successMessage h3 {
+  font-family: var(--font-editorial);
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+  color: var(--color-deep-charcoal);
+}
+
+.successMessage p {
+  color: var(--color-stone-gray);
+  line-height: 1.6;
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+@media (max-width: 1024px) {
+  .contactGrid {
+    grid-template-columns: 1fr;
+    gap: 4rem;
+  }
+  .contactInfo {
+    padding-right: 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .contactSection {
+    padding: 5rem 0;
+  }
+  .formRow {
+    grid-template-columns: 1fr;
+  }
+  .formContainer {
+    padding: 2rem;
+  }
+}

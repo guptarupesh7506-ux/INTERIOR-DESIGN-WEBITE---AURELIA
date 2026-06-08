@@ -1,0 +1,125 @@
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 100;
+  padding: 2rem 0;
+  transition: all 0.4s ease;
+  background: transparent;
+  color: var(--color-warm-white);
+}
+
+.header.scrolled {
+  padding: 1rem 0;
+  background: rgba(26, 26, 26, 0.95);
+  backdrop-filter: blur(10px);
+}
+
+.navContainer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 5%;
+}
+
+.logo {
+  font-family: var(--font-editorial);
+  font-size: 1.5rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.desktopNav {
+  display: flex;
+  align-items: center;
+  gap: 3rem;
+}
+
+.navLink {
+  font-size: 0.9rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  transition: opacity 0.3s ease;
+}
+
+.navLink:hover {
+  opacity: 0.7;
+}
+
+.navBtn {
+  border: 1px solid var(--color-warm-white);
+  padding: 0.75rem 1.5rem;
+  border-radius: 2px;
+}
+
+.navBtn:hover {
+  background: var(--color-warm-white);
+  color: var(--color-deep-charcoal);
+  opacity: 1;
+}
+
+.mobileMenuBtn {
+  display: none;
+  background: none;
+  border: none;
+  color: inherit;
+  cursor: pointer;
+  z-index: 101;
+}
+
+.mobileMenu {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  background: var(--color-deep-charcoal);
+  color: var(--color-warm-white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: translateY(-100%);
+  transition: transform 0.5s cubic-bezier(0.77, 0, 0.175, 1);
+  z-index: 99;
+}
+
+.mobileMenu.open {
+  transform: translateY(0);
+}
+
+.mobileNav {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+}
+
+.mobileNav a {
+  font-family: var(--font-editorial);
+  font-size: 2.5rem;
+}
+
+.mobileNavBtn {
+  margin-top: 2rem;
+  font-family: var(--font-body) !important;
+  font-size: 1rem !important;
+  border: 1px solid var(--color-warm-white);
+  padding: 1rem 2rem;
+}
+
+@media (max-width: 768px) {
+  .desktopNav {
+    display: none;
+  }
+  .mobileMenuBtn {
+    display: block;
+  }
+  .navContainer {
+    padding: 0 1.5rem;
+  }
+}

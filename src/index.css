@@ -1,0 +1,109 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap');
+
+:root {
+  /* Color Palette */
+  --color-warm-white: #FAF9F6;
+  --color-soft-beige: #F5F2EC;
+  --color-stone-gray: #8B8C89;
+  --color-deep-charcoal: #1A1A1A;
+  --color-subtle-gold: #C2A578;
+  
+  /* Typography */
+  --font-editorial: 'Playfair Display', serif;
+  --font-body: 'Inter', sans-serif;
+  
+  /* Layout constraints */
+  --max-width: 1440px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  background-color: var(--color-warm-white);
+  color: var(--color-deep-charcoal);
+  font-family: var(--font-body);
+  font-weight: 300;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-editorial);
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Base utility classes for consistent spacing and alignment */
+.container {
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 5%;
+}
+
+@media (min-width: 1024px) {
+  .container {
+    padding: 0 4rem;
+  }
+}
+
+.section {
+  padding: 8rem 0;
+}
+
+@media (max-width: 768px) {
+  .section {
+    padding: 5rem 0;
+  }
+}
+
+.btn {
+  display: inline-block;
+  padding: 1rem 2rem;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  transition: all 0.4s ease;
+  cursor: pointer;
+  border: 1px solid var(--color-deep-charcoal);
+  background: transparent;
+  color: var(--color-deep-charcoal);
+}
+
+.btn-primary {
+  background: var(--color-deep-charcoal);
+  color: var(--color-warm-white);
+}
+
+.btn-primary:hover {
+  background: var(--color-stone-gray);
+  border-color: var(--color-stone-gray);
+}
+
+.btn-secondary:hover {
+  background: var(--color-deep-charcoal);
+  color: var(--color-warm-white);
+}
+
+/* Subtle reveal classes */
+.reveal-text {
+  overflow: hidden;
+}

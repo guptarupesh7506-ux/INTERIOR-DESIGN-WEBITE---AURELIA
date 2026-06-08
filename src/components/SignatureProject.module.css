@@ -1,0 +1,132 @@
+.signatureSection {
+  padding: 8rem 0;
+  background-color: var(--color-warm-white);
+}
+
+.header {
+  margin-bottom: 4rem;
+  text-align: center;
+}
+
+.eyebrow {
+  font-family: var(--font-body);
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  font-size: 0.85rem;
+  color: var(--color-stone-gray);
+  margin-bottom: 1rem;
+}
+
+.title {
+  font-size: clamp(3rem, 5vw, 5rem);
+  color: var(--color-deep-charcoal);
+  margin: 0;
+}
+
+.imageWrapper {
+  width: 100%;
+  height: 80vh;
+  min-height: 600px;
+  overflow: hidden;
+  margin-bottom: 5rem;
+}
+
+.mainImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.contentGrid {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 6rem;
+}
+
+.stats {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(26, 26, 26, 0.1);
+}
+
+.statItem {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.statLabel {
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-stone-gray);
+}
+
+.statValue {
+  font-family: var(--font-editorial);
+  font-size: 1.5rem;
+  color: var(--color-deep-charcoal);
+}
+
+.story {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.story h3 {
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-deep-charcoal);
+  margin-bottom: -1rem;
+}
+
+.story p {
+  font-size: 1.1rem;
+  line-height: 1.8;
+  color: rgba(26, 26, 26, 0.8);
+  max-width: 800px;
+}
+
+.ctaBtn {
+  align-self: flex-start;
+  margin-top: 2rem;
+}
+
+@media (max-width: 1024px) {
+  .contentGrid {
+    grid-template-columns: 1fr;
+    gap: 4rem;
+  }
+  .stats {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
+  .imageWrapper {
+    height: 60vh;
+    min-height: 400px;
+  }
+}
+
+@media (max-width: 768px) {
+  .signatureSection {
+    padding: 5rem 0;
+  }
+  .stats {
+    flex-direction: column;
+    gap: 2rem;
+  }
+  .title {
+    font-size: 2.5rem;
+  }
+  .story p {
+    font-size: 1rem;
+  }
+}

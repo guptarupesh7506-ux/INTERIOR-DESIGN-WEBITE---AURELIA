@@ -1,0 +1,173 @@
+.transformationSection {
+  background-color: var(--color-deep-charcoal);
+  color: var(--color-warm-white);
+  position: relative;
+  padding: 8rem 0; /* Standard section padding instead of relying on sticky scroll */
+}
+
+.layoutGrid {
+  display: flex;
+  justify-content: space-between;
+  align-items: center; /* Center them vertically relative to each other */
+  position: relative;
+  width: 100%;
+  gap: 4rem;
+}
+
+.textContent {
+  width: 45%;
+  position: relative;
+}
+
+.textStaticHeader {
+  margin-bottom: 4rem;
+}
+
+.eyebrow {
+  font-family: var(--font-body);
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  font-size: 0.85rem;
+  color: var(--color-subtle-gold);
+  margin-bottom: 1rem;
+}
+
+.title {
+  font-size: clamp(2.5rem, 4vw, 4rem);
+  line-height: 1.1;
+  margin: 0;
+}
+
+.accordionList {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.accordionItem {
+  display: flex;
+  flex-direction: column;
+  border-left: 2px solid rgba(194, 165, 120, 0.2); /* Faded gold by default */
+  padding: 0 0 0 2rem;
+  cursor: pointer;
+  transition: border-color 0.4s ease;
+}
+
+.accordionItem:hover {
+  border-left-color: rgba(194, 165, 120, 0.6);
+}
+
+.accordionItem.active {
+  border-left-color: var(--color-subtle-gold); /* Solid gold when active */
+}
+
+.accordionHeader {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 1rem 0;
+}
+
+.stepId {
+  font-family: var(--font-editorial);
+  font-size: 1.5rem;
+  color: var(--color-subtle-gold);
+  transition: opacity 0.4s ease;
+  opacity: 0.5;
+}
+
+.accordionItem:hover .stepId,
+.accordionItem.active .stepId {
+  opacity: 1;
+}
+
+.stepTitle {
+  font-family: var(--font-editorial);
+  font-size: 2rem;
+  margin: 0;
+  transition: color 0.4s ease;
+  color: rgba(250, 249, 246, 0.5); /* Faded white */
+}
+
+.accordionItem:hover .stepTitle {
+  color: rgba(250, 249, 246, 0.8);
+}
+
+.accordionItem.active .stepTitle {
+  color: var(--color-warm-white); /* Bright white when active */
+}
+
+.accordionContentWrapper {
+  overflow: hidden; /* Critical for Framer Motion height animation */
+}
+
+.stepDesc {
+  font-size: 1.1rem;
+  color: rgba(250, 249, 246, 0.8);
+  margin-top: 0.5rem;
+  padding-bottom: 1rem;
+  line-height: 1.6;
+  max-width: 400px;
+}
+
+.visualColumn {
+  width: 50%;
+  position: relative;
+}
+
+.visualContainer {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5; /* Cinematic portrait aspect ratio */
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+}
+
+.visualLayer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  will-change: opacity; /* Optimizes hardware acceleration */
+}
+
+.mobileVisual {
+  display: none;
+}
+
+@media (max-width: 1024px) {
+  .layoutGrid {
+    flex-direction: column;
+    gap: 3rem;
+  }
+  .textContent {
+    width: 100%;
+  }
+  .visualColumn {
+    display: none; /* Hide the global sticky column on mobile */
+  }
+  .mobileVisual {
+    display: block;
+    margin-top: 1rem;
+    margin-bottom: 1.5rem;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .mobileVisual img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .accordionItem {
+    padding-left: 1.5rem;
+  }
+  .stepTitle {
+    font-size: 1.5rem;
+  }
+}
